@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0906c35f4d948a61573477eae11eb769 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0906c35f4d948a61573477eae11eb769" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0906c35f4d948a61573477eae11eb769 = L.map(
+                "map_0906c35f4d948a61573477eae11eb769",
+                {
+                    center: [40.73, -73.95],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5141622154a90deaad739bc3432e0cdf = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5141622154a90deaad739bc3432e0cdf.addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+            var circle_marker_f7f7858d11991cd70ab50119b91f6101 = L.circleMarker(
+                [40.755287170410156, -73.98758697509766],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.913161304747293, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_3d1eb029c1bcc430a222a027043caedf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c1b78c4dab80892eaaf14ce734c9bfb3 = $(`<div id="html_c1b78c4dab80892eaaf14ce734c9bfb3" style="width: 100.0%; height: 100.0%;">#1 7 AVENUE | WEST 42 STREET<br>715 collisions, 468 piétons, 260 cyclistes, 5 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_3d1eb029c1bcc430a222a027043caedf.setContent(html_c1b78c4dab80892eaaf14ce734c9bfb3);
+            
+        
+
+        circle_marker_f7f7858d11991cd70ab50119b91f6101.bindPopup(popup_3d1eb029c1bcc430a222a027043caedf)
+        ;
+
+        
+    
+    
+            var circle_marker_899da087e694814f8c3266b423b51897 = L.circleMarker(
+                [40.71865463256836, -73.9902572631836],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.246211251235321, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_90371b542e18ed2f9963bb783fe2fbe5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30637c216f204665361079ed0f3d68d9 = $(`<div id="html_30637c216f204665361079ed0f3d68d9" style="width: 100.0%; height: 100.0%;">#2 DELANCEY STREET | GRAND STREET<br>612 collisions, 319 piétons, 296 cyclistes, 2 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_90371b542e18ed2f9963bb783fe2fbe5.setContent(html_30637c216f204665361079ed0f3d68d9);
+            
+        
+
+        circle_marker_899da087e694814f8c3266b423b51897.bindPopup(popup_90371b542e18ed2f9963bb783fe2fbe5)
+        ;
+
+        
+    
+    
+            var circle_marker_a468adca9bacf6d88278b453a598a37b = L.circleMarker(
+                [40.74281311035156, -73.99295043945312],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.630348761506397, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_48fc8e33d70cad423b73028ce088d353 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17005e40a3fc56e11ecb485521614f25 = $(`<div id="html_17005e40a3fc56e11ecb485521614f25" style="width: 100.0%; height: 100.0%;">#3 AVENUE OF THE AMERICAS | WEST 23 STREET<br>524 collisions, 291 piétons, 240 cyclistes, 4 décès<br>pic: 14 h; cause: Distraction</div>`)[0];
+                popup_48fc8e33d70cad423b73028ce088d353.setContent(html_17005e40a3fc56e11ecb485521614f25);
+            
+        
+
+        circle_marker_a468adca9bacf6d88278b453a598a37b.bindPopup(popup_48fc8e33d70cad423b73028ce088d353)
+        ;
+
+        
+    
+    
+            var circle_marker_582a654d884dea99cd868cf95fc25392 = L.circleMarker(
+                [40.717952728271484, -73.99905395507812],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.394442031083624, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_f27ab6d9a1e4fb83973b205ef7ffa96c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14eed645ef4637c5a6e159d54f71ca10 = $(`<div id="html_14eed645ef4637c5a6e159d54f71ca10" style="width: 100.0%; height: 100.0%;">#4 CANAL STREET | BROADWAY<br>368 collisions, 238 piétons, 131 cyclistes, 6 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_f27ab6d9a1e4fb83973b205ef7ffa96c.setContent(html_14eed645ef4637c5a6e159d54f71ca10);
+            
+        
+
+        circle_marker_582a654d884dea99cd868cf95fc25392.bindPopup(popup_f27ab6d9a1e4fb83973b205ef7ffa96c)
+        ;
+
+        
+    
+    
+            var circle_marker_a010c207aef5be6f21702998420da284 = L.circleMarker(
+                [40.862571716308594, -73.90055084228516],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.377042156569665, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_327dae4ca7707ddbe5524083952060d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b46c0457ef911bf466d046d350f847f0 = $(`<div id="html_b46c0457ef911bf466d046d350f847f0" style="width: 100.0%; height: 100.0%;">#5 EAST FORDHAM ROAD | WEST FORDHAM ROAD<br>366 collisions, 285 piétons, 83 cyclistes, 1 décès<br>pic: 16 h; cause: Right-of-way</div>`)[0];
+                popup_327dae4ca7707ddbe5524083952060d7.setContent(html_b46c0457ef911bf466d046d350f847f0);
+            
+        
+
+        circle_marker_a010c207aef5be6f21702998420da284.bindPopup(popup_327dae4ca7707ddbe5524083952060d7)
+        ;
+
+        
+    
+    
+            var circle_marker_3692077573211d84c917d4b7152e0aa2 = L.circleMarker(
+                [40.7597541809082, -73.9881362915039],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.315765107165472, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_3716cff2e30f453839ff77b698eebb3a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1717c9a811c92016bbc96462cbf1a262 = $(`<div id="html_1717c9a811c92016bbc96462cbf1a262" style="width: 100.0%; height: 100.0%;">#6 8 AVENUE | WEST 42 STREET<br>359 collisions, 233 piétons, 128 cyclistes, 3 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_3716cff2e30f453839ff77b698eebb3a.setContent(html_1717c9a811c92016bbc96462cbf1a262);
+            
+        
+
+        circle_marker_3692077573211d84c917d4b7152e0aa2.bindPopup(popup_3716cff2e30f453839ff77b698eebb3a)
+        ;
+
+        
+    
+    
+            var circle_marker_ba286623d959b79f12137aa7cec6849c = L.circleMarker(
+                [40.76081466674805, -73.99097442626953],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.091888960832357, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_5fa3dedab9261bee6a7dcd403c1eda18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1b49de3232b87d6a54cc7db0cfb1c84 = $(`<div id="html_a1b49de3232b87d6a54cc7db0cfb1c84" style="width: 100.0%; height: 100.0%;">#7 9 AVENUE | WEST 42 STREET<br>334 collisions, 210 piétons, 125 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_5fa3dedab9261bee6a7dcd403c1eda18.setContent(html_a1b49de3232b87d6a54cc7db0cfb1c84);
+            
+        
+
+        circle_marker_ba286623d959b79f12137aa7cec6849c.bindPopup(popup_5fa3dedab9261bee6a7dcd403c1eda18)
+        ;
+
+        
+    
+    
+            var circle_marker_0e84492c2d1d20e743ebd28f736a78a2 = L.circleMarker(
+                [40.70096969604492, -73.9418716430664],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.783117190965825, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_196b355f73116fc69d3aad77c5f73877 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec80adc82062e5999ece1528304198c5 = $(`<div id="html_ec80adc82062e5999ece1528304198c5" style="width: 100.0%; height: 100.0%;">#8 BROADWAY | FLUSHING AVENUE<br>301 collisions, 162 piétons, 141 cyclistes, 3 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_196b355f73116fc69d3aad77c5f73877.setContent(html_ec80adc82062e5999ece1528304198c5);
+            
+        
+
+        circle_marker_0e84492c2d1d20e743ebd28f736a78a2.bindPopup(popup_196b355f73116fc69d3aad77c5f73877)
+        ;
+
+        
+    
+    
+            var circle_marker_e11651d02ac34238347a1ac60cc7a3e5 = L.circleMarker(
+                [40.734962463378906, -73.99163818359375],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.686240703077328, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_a9cc9698885466475296aede1d3ce394 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7bf5bf28f2c5d771e64f07f03ce1a247 = $(`<div id="html_7bf5bf28f2c5d771e64f07f03ce1a247" style="width: 100.0%; height: 100.0%;">#9 EAST 14 STREET | EAST 13 STREET<br>291 collisions, 165 piétons, 131 cyclistes, 0 décès<br>pic: 12 h; cause: Distraction</div>`)[0];
+                popup_a9cc9698885466475296aede1d3ce394.setContent(html_7bf5bf28f2c5d771e64f07f03ce1a247);
+            
+        
+
+        circle_marker_e11651d02ac34238347a1ac60cc7a3e5.bindPopup(popup_a9cc9698885466475296aede1d3ce394)
+        ;
+
+        
+    
+    
+            var circle_marker_e94fc2fbe1598883e66de9a84fb816f9 = L.circleMarker(
+                [40.76007843017578, -73.9646987915039],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.607534613753575, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_f612aeeb213ffbb252435ebc755accc4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9ff4091b3e521d2d3e74665f8a7e39c6 = $(`<div id="html_9ff4091b3e521d2d3e74665f8a7e39c6" style="width: 100.0%; height: 100.0%;">#10 2 AVENUE | EAST 58 STREET<br>283 collisions, 124 piétons, 161 cyclistes, 3 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_f612aeeb213ffbb252435ebc755accc4.setContent(html_9ff4091b3e521d2d3e74665f8a7e39c6);
+            
+        
+
+        circle_marker_e94fc2fbe1598883e66de9a84fb816f9.bindPopup(popup_f612aeeb213ffbb252435ebc755accc4)
+        ;
+
+        
+    
+    
+            var circle_marker_13f5fd0448f3365542cb6f5679ba6efc = L.circleMarker(
+                [40.7113037109375, -73.94730377197266],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.405758246742284, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_9b1d4275730184f564bef4c782799dfd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9ce20f509f23f55c1d826af17e078211 = $(`<div id="html_9ce20f509f23f55c1d826af17e078211" style="width: 100.0%; height: 100.0%;">#11 GRAND STREET | GRAND ST<br>263 collisions, 70 piétons, 194 cyclistes, 2 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_9b1d4275730184f564bef4c782799dfd.setContent(html_9ce20f509f23f55c1d826af17e078211);
+            
+        
+
+        circle_marker_13f5fd0448f3365542cb6f5679ba6efc.bindPopup(popup_9b1d4275730184f564bef4c782799dfd)
+        ;
+
+        
+    
+    
+            var circle_marker_7c795008b492aa853ba7f721386083d0 = L.circleMarker(
+                [40.632869720458984, -73.94752502441406],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.354126134736337, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_6b01296670c9ade50a9cab5c2551a7b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e10078ba88e5187110252e336e57f735 = $(`<div id="html_e10078ba88e5187110252e336e57f735" style="width: 100.0%; height: 100.0%;">#12 FLATBUSH AVENUE | GLENWOOD ROAD<br>258 collisions, 210 piétons, 48 cyclistes, 3 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_6b01296670c9ade50a9cab5c2551a7b2.setContent(html_e10078ba88e5187110252e336e57f735);
+            
+        
+
+        circle_marker_7c795008b492aa853ba7f721386083d0.bindPopup(popup_6b01296670c9ade50a9cab5c2551a7b2)
+        ;
+
+        
+    
+    
+            var circle_marker_af84ae97bb53aa3a0de02ce3ee6fd423 = L.circleMarker(
+                [40.810752868652344, -73.95207977294922],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.10990323891863, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_ae4e99fa27f28949e75438769d21eacb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_54268e0557a025a28015b8e115b53033 = $(`<div id="html_54268e0557a025a28015b8e115b53033" style="width: 100.0%; height: 100.0%;">#13 WEST 125 STREET | 8 AVENUE<br>235 collisions, 133 piétons, 104 cyclistes, 2 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_ae4e99fa27f28949e75438769d21eacb.setContent(html_54268e0557a025a28015b8e115b53033);
+            
+        
+
+        circle_marker_af84ae97bb53aa3a0de02ce3ee6fd423.bindPopup(popup_ae4e99fa27f28949e75438769d21eacb)
+        ;
+
+        
+    
+    
+            var circle_marker_930ae0e95b7109019bca6239f0898562 = L.circleMarker(
+                [40.81643295288086, -73.91815948486328],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.988876515698589, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_dfbb4741c5280be2d43a3eae6cdaa4e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8bed485597fa2d50708b42d2322784fd = $(`<div id="html_8bed485597fa2d50708b42d2322784fd" style="width: 100.0%; height: 100.0%;">#14 EAST 149 STREET | 3 AVENUE<br>224 collisions, 156 piétons, 68 cyclistes, 2 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_dfbb4741c5280be2d43a3eae6cdaa4e0.setContent(html_8bed485597fa2d50708b42d2322784fd);
+            
+        
+
+        circle_marker_930ae0e95b7109019bca6239f0898562.bindPopup(popup_dfbb4741c5280be2d43a3eae6cdaa4e0)
+        ;
+
+        
+    
+    
+            var circle_marker_10cf126841ca73d6c84c23119a6f891e = L.circleMarker(
+                [40.68165969848633, -73.9756851196289],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.955356249106169, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b166a85e3ffa9f370671856b02bb4e68 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2cadf59fd946592f1d9f0df3a37788da = $(`<div id="html_2cadf59fd946592f1d9f0df3a37788da" style="width: 100.0%; height: 100.0%;">#15 FLATBUSH AVENUE | 5 AVENUE<br>221 collisions, 106 piétons, 116 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_b166a85e3ffa9f370671856b02bb4e68.setContent(html_2cadf59fd946592f1d9f0df3a37788da);
+            
+        
+
+        circle_marker_10cf126841ca73d6c84c23119a6f891e.bindPopup(popup_b166a85e3ffa9f370671856b02bb4e68)
+        ;
+
+        
+    
+    
+            var circle_marker_17d761d8697933b4cb7d3ddb42f8e098 = L.circleMarker(
+                [40.75263595581055, -73.97854614257812],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.898979485566358, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_ec6eb3ad5816ec21b9617412c7e80996 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa79f6f97718a5b527ce3cb8e9daf937 = $(`<div id="html_aa79f6f97718a5b527ce3cb8e9daf937" style="width: 100.0%; height: 100.0%;">#16 EAST 42 STREET | 5 AVENUE<br>216 collisions, 127 piétons, 91 cyclistes, 2 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_ec6eb3ad5816ec21b9617412c7e80996.setContent(html_aa79f6f97718a5b527ce3cb8e9daf937);
+            
+        
+
+        circle_marker_17d761d8697933b4cb7d3ddb42f8e098.bindPopup(popup_ec6eb3ad5816ec21b9617412c7e80996)
+        ;
+
+        
+    
+    
+            var circle_marker_e9bec3b6ed66b17c57c0d1ee59985afa = L.circleMarker(
+                [40.65501022338867, -73.9609375],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.876246279442597, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_4c3fdb49c9dd3c8b493614ef02c5963c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89dd4b1bee5abd27e0d9db151eee2d5a = $(`<div id="html_89dd4b1bee5abd27e0d9db151eee2d5a" style="width: 100.0%; height: 100.0%;">#17 OCEAN AVENUE | FLATBUSH AVENUE<br>214 collisions, 151 piétons, 64 cyclistes, 0 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_4c3fdb49c9dd3c8b493614ef02c5963c.setContent(html_89dd4b1bee5abd27e0d9db151eee2d5a);
+            
+        
+
+        circle_marker_e9bec3b6ed66b17c57c0d1ee59985afa.bindPopup(popup_4c3fdb49c9dd3c8b493614ef02c5963c)
+        ;
+
+        
+    
+    
+            var circle_marker_63212102b55be09408bf4c95e8da77ad = L.circleMarker(
+                [40.71468734741211, -74.0079574584961],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.853406592853679, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_534c4329c30e3316b64523bf3a0612b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_176c1d29e08502c9e91e411f05cc31c9 = $(`<div id="html_176c1d29e08502c9e91e411f05cc31c9" style="width: 100.0%; height: 100.0%;">#18 CHAMBERS STREET | CHURCH STREET<br>212 collisions, 129 piétons, 86 cyclistes, 0 décès<br>pic: 11 h; cause: Distraction</div>`)[0];
+                popup_534c4329c30e3316b64523bf3a0612b2.setContent(html_176c1d29e08502c9e91e411f05cc31c9);
+            
+        
+
+        circle_marker_63212102b55be09408bf4c95e8da77ad.bindPopup(popup_534c4329c30e3316b64523bf3a0612b2)
+        ;
+
+        
+    
+    
+            var circle_marker_0d0bd38cc0915e870fe8260272cc1a3e = L.circleMarker(
+                [40.79829025268555, -73.94056701660156],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.841946348777984, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_f7bbcb7a6210638087d7a74db8822aaf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9513f7aa08e75c9cc3dd00ec1ce934e6 = $(`<div id="html_9513f7aa08e75c9cc3dd00ec1ce934e6" style="width: 100.0%; height: 100.0%;">#19 EAST 116 STREET | 3 AVENUE<br>211 collisions, 116 piétons, 95 cyclistes, 0 décès<br>pic: 17 h; cause: Right-of-way</div>`)[0];
+                popup_f7bbcb7a6210638087d7a74db8822aaf.setContent(html_9513f7aa08e75c9cc3dd00ec1ce934e6);
+            
+        
+
+        circle_marker_0d0bd38cc0915e870fe8260272cc1a3e.bindPopup(popup_f7bbcb7a6210638087d7a74db8822aaf)
+        ;
+
+        
+    
+    
+            var circle_marker_a6c27c9e4ea8f9946564ffcf7975f9ce = L.circleMarker(
+                [40.7481803894043, -73.9849624633789],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.784233364802441, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_dcfa0484c12a99f9a4375426266b6da4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6dc4f92405f7fdae0ef182a8a15e0396 = $(`<div id="html_6dc4f92405f7fdae0ef182a8a15e0396" style="width: 100.0%; height: 100.0%;">#20 5 AVENUE | 5 AVE<br>206 collisions, 121 piétons, 85 cyclistes, 0 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_dcfa0484c12a99f9a4375426266b6da4.setContent(html_6dc4f92405f7fdae0ef182a8a15e0396);
+            
+        
+
+        circle_marker_a6c27c9e4ea8f9946564ffcf7975f9ce.bindPopup(popup_dcfa0484c12a99f9a4375426266b6da4)
+        ;
+
+        
+    
+    
+            var circle_marker_93ac1c7051dd7c8587d16299203e9906 = L.circleMarker(
+                [40.75459289550781, -73.98448944091797],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.714045207910317, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_648abd2415de4e2064f44e883b7bd4d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a434c815ca27ab5981dd44f95ad17243 = $(`<div id="html_a434c815ca27ab5981dd44f95ad17243" style="width: 100.0%; height: 100.0%;">#21 AVENUE OF THE AMERICAS | WEST 42 STREET<br>200 collisions, 105 piétons, 96 cyclistes, 1 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_648abd2415de4e2064f44e883b7bd4d3.setContent(html_a434c815ca27ab5981dd44f95ad17243);
+            
+        
+
+        circle_marker_93ac1c7051dd7c8587d16299203e9906.bindPopup(popup_648abd2415de4e2064f44e883b7bd4d3)
+        ;
+
+        
+    
+    
+            var circle_marker_d2b2d6b7da1e95639a1b497b3fbd8787 = L.circleMarker(
+                [40.691402435302734, -73.98783111572266],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.714045207910317, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_6f0a00b08581d37de591ade6f3ba0fdd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61605e0b070c5f7c2c1ca139e865589f = $(`<div id="html_61605e0b070c5f7c2c1ca139e865589f" style="width: 100.0%; height: 100.0%;">#22 JAY STREET | LIVINGSTON STREET<br>200 collisions, 125 piétons, 79 cyclistes, 1 décès<br>pic: 11 h; cause: Right-of-way</div>`)[0];
+                popup_6f0a00b08581d37de591ade6f3ba0fdd.setContent(html_61605e0b070c5f7c2c1ca139e865589f);
+            
+        
+
+        circle_marker_d2b2d6b7da1e95639a1b497b3fbd8787.bindPopup(popup_6f0a00b08581d37de591ade6f3ba0fdd)
+        ;
+
+        
+    
+    
+            var circle_marker_fe7a51d90f50755468ba73063608a78a = L.circleMarker(
+                [40.72984313964844, -73.983642578125],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.654746681256313, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_562c264295c2429170f71e0cad7004fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e22131e7c301a5c70eef4bb591ceeb7b = $(`<div id="html_e22131e7c301a5c70eef4bb591ceeb7b" style="width: 100.0%; height: 100.0%;">#23 1 AVENUE | EAST 14 STREET<br>195 collisions, 83 piétons, 113 cyclistes, 3 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_562c264295c2429170f71e0cad7004fa.setContent(html_e22131e7c301a5c70eef4bb591ceeb7b);
+            
+        
+
+        circle_marker_fe7a51d90f50755468ba73063608a78a.bindPopup(popup_562c264295c2429170f71e0cad7004fa)
+        ;
+
+        
+    
+    
+            var circle_marker_9113a6ad5f5e6b6691a685f927d742c0 = L.circleMarker(
+                [40.80767059326172, -73.94571685791016],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.533823502911815, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_964858f3e7cbb5ca67000e08e8ef8900 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e924e8e0999c80499d932f45e8863a39 = $(`<div id="html_e924e8e0999c80499d932f45e8863a39" style="width: 100.0%; height: 100.0%;">#24 WEST 125 STREET | LENOX AVENUE<br>185 collisions, 124 piétons, 62 cyclistes, 2 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_964858f3e7cbb5ca67000e08e8ef8900.setContent(html_e924e8e0999c80499d932f45e8863a39);
+            
+        
+
+        circle_marker_9113a6ad5f5e6b6691a685f927d742c0.bindPopup(popup_964858f3e7cbb5ca67000e08e8ef8900)
+        ;
+
+        
+    
+    
+            var circle_marker_b12ee06a25e1037692179769869970ae = L.circleMarker(
+                [40.80488967895508, -73.93855285644531],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.509249752822894, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_6bb83d7b0a49e48227e034c197a44549 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f222ecc6ee85b73e397737575a389470 = $(`<div id="html_f222ecc6ee85b73e397737575a389470" style="width: 100.0%; height: 100.0%;">#25 EAST 125 STREET | E 125 ST<br>183 collisions, 143 piétons, 40 cyclistes, 3 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_6bb83d7b0a49e48227e034c197a44549.setContent(html_f222ecc6ee85b73e397737575a389470);
+            
+        
+
+        circle_marker_b12ee06a25e1037692179769869970ae.bindPopup(popup_6bb83d7b0a49e48227e034c197a44549)
+        ;
+
+        
+    
+    
+            var circle_marker_8fa9e8dce3b12c53bf54f3e484ef191f = L.circleMarker(
+                [40.69755935668945, -73.93633270263672],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.496912521077348, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_014cc0cbab185bc6e57be393bb5154b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1a36ae87ad41890d4f12a62beca05c1 = $(`<div id="html_f1a36ae87ad41890d4f12a62beca05c1" style="width: 100.0%; height: 100.0%;">#26 BROADWAY | MYRTLE AVENUE<br>182 collisions, 104 piétons, 79 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_014cc0cbab185bc6e57be393bb5154b0.setContent(html_f1a36ae87ad41890d4f12a62beca05c1);
+            
+        
+
+        circle_marker_8fa9e8dce3b12c53bf54f3e484ef191f.bindPopup(popup_014cc0cbab185bc6e57be393bb5154b0)
+        ;
+
+        
+    
+    
+            var circle_marker_b002147f958b4874f7d02cb2c819837b = L.circleMarker(
+                [40.861846923828125, -73.89240264892578],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.447221354708777, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b7e512832d4a20d83461ec41a58dd493 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b29f5ecffd6834cd85d8d3ea3be4651a = $(`<div id="html_b29f5ecffd6834cd85d8d3ea3be4651a" style="width: 100.0%; height: 100.0%;">#27 EAST FORDHAM ROAD | WEBSTER AVENUE<br>178 collisions, 150 piétons, 29 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_b7e512832d4a20d83461ec41a58dd493.setContent(html_b29f5ecffd6834cd85d8d3ea3be4651a);
+            
+        
+
+        circle_marker_b002147f958b4874f7d02cb2c819837b.bindPopup(popup_b7e512832d4a20d83461ec41a58dd493)
+        ;
+
+        
+    
+    
+            var circle_marker_4137b1705980a63084205e5bd0db88b2 = L.circleMarker(
+                [40.70413589477539, -73.79808044433594],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.320493798938575, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_9cf742362f960d077b999e575105dbcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_acd0b9ad8f3aa568fe2edc2eda116e99 = $(`<div id="html_acd0b9ad8f3aa568fe2edc2eda116e99" style="width: 100.0%; height: 100.0%;">#28 JAMAICA AVENUE | PARSONS BOULEVARD<br>168 collisions, 141 piétons, 27 cyclistes, 3 décès<br>pic: 17 h; cause: Right-of-way</div>`)[0];
+                popup_9cf742362f960d077b999e575105dbcb.setContent(html_acd0b9ad8f3aa568fe2edc2eda116e99);
+            
+        
+
+        circle_marker_4137b1705980a63084205e5bd0db88b2.bindPopup(popup_9cf742362f960d077b999e575105dbcb)
+        ;
+
+        
+    
+    
+            var circle_marker_e589555189243e47d93253f9a342cefd = L.circleMarker(
+                [40.747920989990234, -73.97377014160156],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.281744192888375, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_efef1cf35e776b467bcd1fb28295308d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e713760b9013ab30352f4bb1b9ae1922 = $(`<div id="html_e713760b9013ab30352f4bb1b9ae1922" style="width: 100.0%; height: 100.0%;">#29 2 AVENUE | EAST 39 STREET<br>165 collisions, 85 piétons, 84 cyclistes, 1 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_efef1cf35e776b467bcd1fb28295308d.setContent(html_e713760b9013ab30352f4bb1b9ae1922);
+            
+        
+
+        circle_marker_e589555189243e47d93253f9a342cefd.bindPopup(popup_efef1cf35e776b467bcd1fb28295308d)
+        ;
+
+        
+    
+    
+            var circle_marker_7e845f1389aecdb2213903b2b0b34026 = L.circleMarker(
+                [40.767127990722656, -73.98243713378906],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.255715111601234, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_0a9a41a2b92ee1a7af654d196bc87471 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fce36b932134acf2f251043f57e59d65 = $(`<div id="html_fce36b932134acf2f251043f57e59d65" style="width: 100.0%; height: 100.0%;">#30 BROADWAY | WEST 57 STREET<br>163 collisions, 90 piétons, 73 cyclistes, 1 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_0a9a41a2b92ee1a7af654d196bc87471.setContent(html_fce36b932134acf2f251043f57e59d65);
+            
+        
+
+        circle_marker_7e845f1389aecdb2213903b2b0b34026.bindPopup(popup_0a9a41a2b92ee1a7af654d196bc87471)
+        ;
+
+        
+    
+    
+            var circle_marker_a87840693f2497d81a527c495b5a9351 = L.circleMarker(
+                [40.73655700683594, -73.98179626464844],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119284, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_511341a96fea24a7f7eeda6e6558eb33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4d34fc86ec319b76cf6a3a63344f659 = $(`<div id="html_c4d34fc86ec319b76cf6a3a63344f659" style="width: 100.0%; height: 100.0%;">#31 2 AVENUE | EAST 23 STREET<br>162 collisions, 57 piétons, 105 cyclistes, 0 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_511341a96fea24a7f7eeda6e6558eb33.setContent(html_c4d34fc86ec319b76cf6a3a63344f659);
+            
+        
+
+        circle_marker_a87840693f2497d81a527c495b5a9351.bindPopup(popup_511341a96fea24a7f7eeda6e6558eb33)
+        ;
+
+        
+    
+    
+            var circle_marker_2e1a0a653277694063664f9ceb731657 = L.circleMarker(
+                [40.720191955566406, -73.99340057373047],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.203173404306163, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_d9e85da5c1c4df6ff80857cd11eb2a8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4eefd309e70d51d94bc07553de6e50a6 = $(`<div id="html_4eefd309e70d51d94bc07553de6e50a6" style="width: 100.0%; height: 100.0%;">#32 DELANCEY STREET | BOWERY<br>159 collisions, 67 piétons, 94 cyclistes, 1 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_d9e85da5c1c4df6ff80857cd11eb2a8e.setContent(html_4eefd309e70d51d94bc07553de6e50a6);
+            
+        
+
+        circle_marker_2e1a0a653277694063664f9ceb731657.bindPopup(popup_d9e85da5c1c4df6ff80857cd11eb2a8e)
+        ;
+
+        
+    
+    
+            var circle_marker_cd819751930ec42d7fa3dfdfd9200449 = L.circleMarker(
+                [40.75926208496094, -73.82997131347656],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.203173404306163, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b651db31b7f26f95a3477dacf2ec1b52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1c857729c619d2a13336900ba3eaa91 = $(`<div id="html_a1c857729c619d2a13336900ba3eaa91" style="width: 100.0%; height: 100.0%;">#33 MAIN STREET | ROOSEVELT AVENUE<br>159 collisions, 127 piétons, 33 cyclistes, 1 décès<br>pic: 16 h; cause: Right-of-way</div>`)[0];
+                popup_b651db31b7f26f95a3477dacf2ec1b52.setContent(html_a1c857729c619d2a13336900ba3eaa91);
+            
+        
+
+        circle_marker_cd819751930ec42d7fa3dfdfd9200449.bindPopup(popup_b651db31b7f26f95a3477dacf2ec1b52)
+        ;
+
+        
+    
+    
+            var circle_marker_a17b5bf065d83d276f9cd473f849610c = L.circleMarker(
+                [40.760650634765625, -73.97987365722656],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.189935029992178, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_78652615e1d80717bc9620f4bea1994c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_521ddacddac3222ac7322ea20130d167 = $(`<div id="html_521ddacddac3222ac7322ea20130d167" style="width: 100.0%; height: 100.0%;">#34 AVENUE OF THE AMERICAS | WEST 49 STREET<br>158 collisions, 86 piétons, 74 cyclistes, 1 décès<br>pic: 14 h; cause: Distraction</div>`)[0];
+                popup_78652615e1d80717bc9620f4bea1994c.setContent(html_521ddacddac3222ac7322ea20130d167);
+            
+        
+
+        circle_marker_a17b5bf065d83d276f9cd473f849610c.bindPopup(popup_78652615e1d80717bc9620f4bea1994c)
+        ;
+
+        
+    
+    
+            var circle_marker_f9542de6eae45edf863fb71f60f3ddc6 = L.circleMarker(
+                [40.7408332824707, -73.97869110107422],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.9721250959376615, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_384864bf84ef76c244bb36677aa84e0b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_882a301352381c16f48fb582746e6c58 = $(`<div id="html_882a301352381c16f48fb582746e6c58" style="width: 100.0%; height: 100.0%;">#35 2 AVENUE | EAST 26 STREET<br>142 collisions, 96 piétons, 47 cyclistes, 1 décès<br>pic: 9 h; cause: Distraction</div>`)[0];
+                popup_384864bf84ef76c244bb36677aa84e0b.setContent(html_882a301352381c16f48fb582746e6c58);
+            
+        
+
+        circle_marker_f9542de6eae45edf863fb71f60f3ddc6.bindPopup(popup_384864bf84ef76c244bb36677aa84e0b)
+        ;
+
+        
+    
+    
+            var circle_marker_92a010c723054e1ace61f6b75ef46c29 = L.circleMarker(
+                [40.64383316040039, -73.95792388916016],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.944053188733077, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_2251630a04417c07a010c74c6877682d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c82498b98b80010daf6447b0cd485cc = $(`<div id="html_5c82498b98b80010daf6447b0cd485cc" style="width: 100.0%; height: 100.0%;">#36 FLATBUSH AVENUE | FLATBUSH AVE<br>140 collisions, 96 piétons, 44 cyclistes, 0 décès<br>pic: 21 h; cause: Distraction</div>`)[0];
+                popup_2251630a04417c07a010c74c6877682d.setContent(html_5c82498b98b80010daf6447b0cd485cc);
+            
+        
+
+        circle_marker_92a010c723054e1ace61f6b75ef46c29.bindPopup(popup_2251630a04417c07a010c74c6877682d)
+        ;
+
+        
+    
+    
+            var circle_marker_f211aba7693acc4b2edf287016b618a1 = L.circleMarker(
+                [40.70138168334961, -73.80777740478516],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.929942040850532, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_12803763a8114e7e8e6849c4f1967707 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fcfdf092fbca384eb283bd7a94c5d554 = $(`<div id="html_fcfdf092fbca384eb283bd7a94c5d554" style="width: 100.0%; height: 100.0%;">#37 SUTPHIN BOULEVARD | JAMAICA AVENUE<br>139 collisions, 123 piétons, 16 cyclistes, 2 décès<br>pic: 13 h; cause: Distraction</div>`)[0];
+                popup_12803763a8114e7e8e6849c4f1967707.setContent(html_fcfdf092fbca384eb283bd7a94c5d554);
+            
+        
+
+        circle_marker_f211aba7693acc4b2edf287016b618a1.bindPopup(popup_12803763a8114e7e8e6849c4f1967707)
+        ;
+
+        
+    
+    
+            var circle_marker_87d59d585ee054b846421321ab6943f8 = L.circleMarker(
+                [40.76405715942383, -73.98139190673828],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.9015666369065425, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b1534f8d9bca9c9a08a400b50c2c73c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a476a2aa13b349862b264a872208e5e = $(`<div id="html_0a476a2aa13b349862b264a872208e5e" style="width: 100.0%; height: 100.0%;">#38 7 AVENUE | WEST 57 STREET<br>137 collisions, 89 piétons, 49 cyclistes, 2 décès<br>pic: 12 h; cause: Distraction</div>`)[0];
+                popup_b1534f8d9bca9c9a08a400b50c2c73c3.setContent(html_0a476a2aa13b349862b264a872208e5e);
+            
+        
+
+        circle_marker_87d59d585ee054b846421321ab6943f8.bindPopup(popup_b1534f8d9bca9c9a08a400b50c2c73c3)
+        ;
+
+        
+    
+    
+            var circle_marker_dbe54e1f45ac06517a4906d6d41c6b1d = L.circleMarker(
+                [40.755348205566406, -73.99125671386719],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.887301263230201, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_5da9a1df2ec50c644058c18a5af5d9d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cdacfbe37b8d0df14fd71d1d6222c42c = $(`<div id="html_cdacfbe37b8d0df14fd71d1d6222c42c" style="width: 100.0%; height: 100.0%;">#39 8 AVENUE | WEST 39 STREET<br>136 collisions, 88 piétons, 48 cyclistes, 3 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_5da9a1df2ec50c644058c18a5af5d9d3.setContent(html_cdacfbe37b8d0df14fd71d1d6222c42c);
+            
+        
+
+        circle_marker_dbe54e1f45ac06517a4906d6d41c6b1d.bindPopup(popup_5da9a1df2ec50c644058c18a5af5d9d3)
+        ;
+
+        
+    
+    
+            var circle_marker_75d35c7689f0c66a2a920353f4361f93 = L.circleMarker(
+                [40.604881286621094, -73.75418090820312],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.887301263230201, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_89f10f2a89eaba88e60bffbadf77cfe1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac81f2d45bbf302caa7139e20505f99b = $(`<div id="html_ac81f2d45bbf302caa7139e20505f99b" style="width: 100.0%; height: 100.0%;">#40 MOTT AVENUE | BEACH CHANNEL DRIVE<br>136 collisions, 113 piétons, 23 cyclistes, 2 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_89f10f2a89eaba88e60bffbadf77cfe1.setContent(html_ac81f2d45bbf302caa7139e20505f99b);
+            
+        
+
+        circle_marker_75d35c7689f0c66a2a920353f4361f93.bindPopup(popup_89f10f2a89eaba88e60bffbadf77cfe1)
+        ;
+
+        
+    
+    
+            var circle_marker_875675dc65f495736f3480a18d6dd213 = L.circleMarker(
+                [40.80718231201172, -73.91848754882812],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.872983346207416, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_de22703353ca3436fcf3aa24531c232b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87985697059169d59b5e13a61752b6f8 = $(`<div id="html_87985697059169d59b5e13a61752b6f8" style="width: 100.0%; height: 100.0%;">#41 EAST 138 STREET | SAINT ANNS AVENUE<br>135 collisions, 90 piétons, 46 cyclistes, 0 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_de22703353ca3436fcf3aa24531c232b.setContent(html_87985697059169d59b5e13a61752b6f8);
+            
+        
+
+        circle_marker_875675dc65f495736f3480a18d6dd213.bindPopup(popup_de22703353ca3436fcf3aa24531c232b)
+        ;
+
+        
+    
+    
+            var circle_marker_6ba98dcfeda1daa201e32cd145b2f7e6 = L.circleMarker(
+                [40.72539520263672, -73.99220275878906],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.829708431025352, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_57f2346d77f461217e614d9f2a3209c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d6dff780922eded56efcb1a7efecbe7 = $(`<div id="html_1d6dff780922eded56efcb1a7efecbe7" style="width: 100.0%; height: 100.0%;">#42 BOWERY | EAST HOUSTON STREET<br>132 collisions, 60 piétons, 72 cyclistes, 1 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_57f2346d77f461217e614d9f2a3209c9.setContent(html_1d6dff780922eded56efcb1a7efecbe7);
+            
+        
+
+        circle_marker_6ba98dcfeda1daa201e32cd145b2f7e6.bindPopup(popup_57f2346d77f461217e614d9f2a3209c9)
+        ;
+
+        
+    
+    
+            var circle_marker_89021ac7cea559876caa268b7342b782 = L.circleMarker(
+                [40.74697494506836, -73.98053741455078],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.829708431025352, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_6a76742b0936ce381c3a2e54b44e167f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_092b7fb067db7dfc70641f5b3b9e17a7 = $(`<div id="html_092b7fb067db7dfc70641f5b3b9e17a7" style="width: 100.0%; height: 100.0%;">#43 EAST 34 STREET | LEXINGTON AVENUE<br>132 collisions, 75 piétons, 57 cyclistes, 0 décès<br>pic: 11 h; cause: Distraction</div>`)[0];
+                popup_6a76742b0936ce381c3a2e54b44e167f.setContent(html_092b7fb067db7dfc70641f5b3b9e17a7);
+            
+        
+
+        circle_marker_89021ac7cea559876caa268b7342b782.bindPopup(popup_6a76742b0936ce381c3a2e54b44e167f)
+        ;
+
+        
+    
+    
+            var circle_marker_3b7421668631a1eb521dc76bd0359431 = L.circleMarker(
+                [40.82316207885742, -73.94251251220703],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.815174380753199, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_c4d3d673ec84ae48fe8a76e0bfca813e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19fd3a3806caa131c66f7106b13576c0 = $(`<div id="html_19fd3a3806caa131c66f7106b13576c0" style="width: 100.0%; height: 100.0%;">#44 WEST 145 STREET | 8 AVENUE<br>131 collisions, 78 piétons, 54 cyclistes, 1 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_c4d3d673ec84ae48fe8a76e0bfca813e.setContent(html_19fd3a3806caa131c66f7106b13576c0);
+            
+        
+
+        circle_marker_3b7421668631a1eb521dc76bd0359431.bindPopup(popup_c4d3d673ec84ae48fe8a76e0bfca813e)
+        ;
+
+        
+    
+    
+            var circle_marker_257881a4da52491626ab931d5975a702 = L.circleMarker(
+                [40.74824523925781, -73.8775863647461],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.80058475033046, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_7c28004a7ccd30d81d591616635f2ce8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4c7297ec6eb562984c1e421664f5e15 = $(`<div id="html_c4c7297ec6eb562984c1e421664f5e15" style="width: 100.0%; height: 100.0%;">#45 ROOSEVELT AVENUE | ELMHURST AVENUE<br>130 collisions, 86 piétons, 44 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_7c28004a7ccd30d81d591616635f2ce8.setContent(html_c4c7297ec6eb562984c1e421664f5e15);
+            
+        
+
+        circle_marker_257881a4da52491626ab931d5975a702.bindPopup(popup_7c28004a7ccd30d81d591616635f2ce8)
+        ;
+
+        
+    
+    
+            var circle_marker_f362e7f2496be7ac8fc180f4447e8bd3 = L.circleMarker(
+                [40.746883392333984, -73.89057159423828],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.756475889861548, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_4ed81dd5ad06f9f82e0925033551cca9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d0ac6ebed7489580d478462ef55d557 = $(`<div id="html_8d0ac6ebed7489580d478462ef55d557" style="width: 100.0%; height: 100.0%;">#46 ROOSEVELT AVENUE | BROADWAY<br>127 collisions, 94 piétons, 33 cyclistes, 3 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_4ed81dd5ad06f9f82e0925033551cca9.setContent(html_8d0ac6ebed7489580d478462ef55d557);
+            
+        
+
+        circle_marker_f362e7f2496be7ac8fc180f4447e8bd3.bindPopup(popup_4ed81dd5ad06f9f82e0925033551cca9)
+        ;
+
+        
+    
+    
+            var circle_marker_2adec2579afa73dcaf8e34b90228295f = L.circleMarker(
+                [40.75263595581055, -73.99336242675781],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.756475889861548, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_daeb25ab6e80fed34a6f568746094f12 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26d17a513a4545c787ef9b5fd0810a4f = $(`<div id="html_26d17a513a4545c787ef9b5fd0810a4f" style="width: 100.0%; height: 100.0%;">#47 8 AVENUE | WEST 34 STREET<br>127 collisions, 81 piétons, 48 cyclistes, 0 décès<br>pic: 12 h; cause: Distraction</div>`)[0];
+                popup_daeb25ab6e80fed34a6f568746094f12.setContent(html_26d17a513a4545c787ef9b5fd0810a4f);
+            
+        
+
+        circle_marker_2adec2579afa73dcaf8e34b90228295f.bindPopup(popup_daeb25ab6e80fed34a6f568746094f12)
+        ;
+
+        
+    
+    
+            var circle_marker_675b37858ae3b42863df7bde8facfbf2 = L.circleMarker(
+                [40.74923324584961, -73.86884307861328],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_de956c4cc383eafb3cb4eb96472976ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4871d665cc76d22d4bae6db6b25910bb = $(`<div id="html_4871d665cc76d22d4bae6db6b25910bb" style="width: 100.0%; height: 100.0%;">#48 ROOSEVELT AVENUE | JUNCTION BOULEVARD<br>126 collisions, 64 piétons, 62 cyclistes, 0 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_de956c4cc383eafb3cb4eb96472976ca.setContent(html_4871d665cc76d22d4bae6db6b25910bb);
+            
+        
+
+        circle_marker_675b37858ae3b42863df7bde8facfbf2.bindPopup(popup_de956c4cc383eafb3cb4eb96472976ca)
+        ;
+
+        
+    
+    
+            var circle_marker_6c56ac10a34c77db11d0a61981e62150 = L.circleMarker(
+                [40.72279739379883, -73.98594665527344],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.711842908553347, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_ee66ca893efd305614ecc995fe3bc1d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3631c425110e8222fefb917696ec8950 = $(`<div id="html_3631c425110e8222fefb917696ec8950" style="width: 100.0%; height: 100.0%;">#49 EAST HOUSTON STREET | AVENUE A<br>124 collisions, 55 piétons, 69 cyclistes, 0 décès<br>pic: 14 h; cause: Distraction</div>`)[0];
+                popup_ee66ca893efd305614ecc995fe3bc1d2.setContent(html_3631c425110e8222fefb917696ec8950);
+            
+        
+
+        circle_marker_6c56ac10a34c77db11d0a61981e62150.bindPopup(popup_ee66ca893efd305614ecc995fe3bc1d2)
+        ;
+
+        
+    
+    
+            var circle_marker_369a781920e98e1e4bbb1d797b8ef755 = L.circleMarker(
+                [40.81339645385742, -73.95626831054688],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.696845502136473, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_f0d05447c97bf5d429236545ea3c9892 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f7d6d644d30b599e496b65d0c17e8305 = $(`<div id="html_f7d6d644d30b599e496b65d0c17e8305" style="width: 100.0%; height: 100.0%;">#50 WEST 125 STREET | AMSTERDAM AVENUE<br>123 collisions, 73 piétons, 50 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_f0d05447c97bf5d429236545ea3c9892.setContent(html_f7d6d644d30b599e496b65d0c17e8305);
+            
+        
+
+        circle_marker_369a781920e98e1e4bbb1d797b8ef755.bindPopup(popup_f0d05447c97bf5d429236545ea3c9892)
+        ;
+
+        
+    
+    
+            var circle_marker_c4bccb8a5461ef6d31858b7d0d4c1fc5 = L.circleMarker(
+                [40.778785705566406, -73.98162841796875],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.696845502136473, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_da6013ab45c868a3e3c14bdfc3f25f99 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_43cc178d7e4b33a9e602374931e2003a = $(`<div id="html_43cc178d7e4b33a9e602374931e2003a" style="width: 100.0%; height: 100.0%;">#51 AMSTERDAM AVENUE | WEST 72 STREET<br>123 collisions, 74 piétons, 49 cyclistes, 2 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_da6013ab45c868a3e3c14bdfc3f25f99.setContent(html_43cc178d7e4b33a9e602374931e2003a);
+            
+        
+
+        circle_marker_c4bccb8a5461ef6d31858b7d0d4c1fc5.bindPopup(popup_da6013ab45c868a3e3c14bdfc3f25f99)
+        ;
+
+        
+    
+    
+            var circle_marker_e1f5fe28a9c80724234bb0c6dfd19d6d = L.circleMarker(
+                [40.760589599609375, -73.96723175048828],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.6817870057290865, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_129fca0ebcbf39d617ee5b16db07e486 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e05e602449777d7c83a356e7cce0e77a = $(`<div id="html_e05e602449777d7c83a356e7cce0e77a" style="width: 100.0%; height: 100.0%;">#52 3 AVENUE | EAST 59 STREET<br>122 collisions, 83 piétons, 39 cyclistes, 0 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_129fca0ebcbf39d617ee5b16db07e486.setContent(html_e05e602449777d7c83a356e7cce0e77a);
+            
+        
+
+        circle_marker_e1f5fe28a9c80724234bb0c6dfd19d6d.bindPopup(popup_129fca0ebcbf39d617ee5b16db07e486)
+        ;
+
+        
+    
+    
+            var circle_marker_d4d5e8af1164e1d906b7321235d493ab = L.circleMarker(
+                [40.81740951538086, -73.92286682128906],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.620926830400071, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_7b23d3c2ea561cce31cbcdb41ef44f04 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bc2898a3eeb93f2638855ce16097fa9 = $(`<div id="html_5bc2898a3eeb93f2638855ce16097fa9" style="width: 100.0%; height: 100.0%;">#53 EAST 149 STREET | MORRIS AVENUE<br>118 collisions, 75 piétons, 43 cyclistes, 2 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_7b23d3c2ea561cce31cbcdb41ef44f04.setContent(html_5bc2898a3eeb93f2638855ce16097fa9);
+            
+        
+
+        circle_marker_d4d5e8af1164e1d906b7321235d493ab.bindPopup(popup_7b23d3c2ea561cce31cbcdb41ef44f04)
+        ;
+
+        
+    
+    
+            var circle_marker_871592396285f7508e369e78483f234a = L.circleMarker(
+                [40.81483840942383, -73.91474914550781],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.511884584284246, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_e29760e62606b42037710a3a1d94217b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11e81ed219c515a61d4679c85450fefd = $(`<div id="html_11e81ed219c515a61d4679c85450fefd" style="width: 100.0%; height: 100.0%;">#54 EAST 149 STREET | E 149 ST<br>111 collisions, 66 piétons, 46 cyclistes, 3 décès<br>pic: 15 h; cause: Right-of-way</div>`)[0];
+                popup_e29760e62606b42037710a3a1d94217b.setContent(html_11e81ed219c515a61d4679c85450fefd);
+            
+        
+
+        circle_marker_871592396285f7508e369e78483f234a.bindPopup(popup_e29760e62606b42037710a3a1d94217b)
+        ;
+
+        
+    
+    
+            var circle_marker_8a050b005d9051c3ae050b1585817fb2 = L.circleMarker(
+                [40.75603485107422, -73.99437713623047],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.511884584284246, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_7c537ff3ffc2e93adc8a77d12b18ff61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0434ef81d5607e8da25500983f1b5b9 = $(`<div id="html_d0434ef81d5607e8da25500983f1b5b9" style="width: 100.0%; height: 100.0%;">#55 9 AVENUE | WEST 36 STREET<br>111 collisions, 88 piétons, 23 cyclistes, 1 décès<br>pic: 13 h; cause: Right-of-way</div>`)[0];
+                popup_7c537ff3ffc2e93adc8a77d12b18ff61.setContent(html_d0434ef81d5607e8da25500983f1b5b9);
+            
+        
+
+        circle_marker_8a050b005d9051c3ae050b1585817fb2.bindPopup(popup_7c537ff3ffc2e93adc8a77d12b18ff61)
+        ;
+
+        
+    
+    
+            var circle_marker_1e6b2b2e6b7da3f996697a9f9045520e = L.circleMarker(
+                [40.72920227050781, -73.98710632324219],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4960294939005045, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_66e209c155844d275f8b86f40b68474c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_224427a070fc22b5b2d7271a84608ccb = $(`<div id="html_224427a070fc22b5b2d7271a84608ccb" style="width: 100.0%; height: 100.0%;">#56 2 AVENUE | EAST 10 STREET<br>110 collisions, 52 piétons, 58 cyclistes, 1 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_66e209c155844d275f8b86f40b68474c.setContent(html_224427a070fc22b5b2d7271a84608ccb);
+            
+        
+
+        circle_marker_1e6b2b2e6b7da3f996697a9f9045520e.bindPopup(popup_66e209c155844d275f8b86f40b68474c)
+        ;
+
+        
+    
+    
+            var circle_marker_74fff4a7fe5ed81c0f4e23bec91c2f19 = L.circleMarker(
+                [40.71059036254883, -73.95928955078125],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4960294939005045, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_e5fabbe7308897aff69b57a7b3218343 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a3823df5d24844c7620fc7470ffcf716 = $(`<div id="html_a3823df5d24844c7620fc7470ffcf716" style="width: 100.0%; height: 100.0%;">#57 SOUTH 4 STREET | HAVEMEYER STREET<br>110 collisions, 41 piétons, 69 cyclistes, 0 décès<br>pic: 0 h; cause: Distraction</div>`)[0];
+                popup_e5fabbe7308897aff69b57a7b3218343.setContent(html_a3823df5d24844c7620fc7470ffcf716);
+            
+        
+
+        circle_marker_74fff4a7fe5ed81c0f4e23bec91c2f19.bindPopup(popup_e5fabbe7308897aff69b57a7b3218343)
+        ;
+
+        
+    
+    
+            var circle_marker_c4a989174b7b8c94fc31d8fbe1bd40e2 = L.circleMarker(
+                [40.74962615966797, -73.86273956298828],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4960294939005045, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_601bd41ad45a74e924ec954e4df0c3fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4edd25e3bd02f9b0794231beb4898ef = $(`<div id="html_f4edd25e3bd02f9b0794231beb4898ef" style="width: 100.0%; height: 100.0%;">#58 ROOSEVELT AVENUE | NATIONAL STREET<br>110 collisions, 77 piétons, 33 cyclistes, 0 décès<br>pic: 8 h; cause: Distraction</div>`)[0];
+                popup_601bd41ad45a74e924ec954e4df0c3fc.setContent(html_f4edd25e3bd02f9b0794231beb4898ef);
+            
+        
+
+        circle_marker_c4a989174b7b8c94fc31d8fbe1bd40e2.bindPopup(popup_601bd41ad45a74e924ec954e4df0c3fc)
+        ;
+
+        
+    
+    
+            var circle_marker_9fa93bffb755f172dca7bf98a1d19cc3 = L.circleMarker(
+                [40.8090705871582, -73.94861602783203],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4960294939005045, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_e7a4fbab96e2fe763f8f20d508ec8458 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04569a4b477aa95c92b03a6cf37e5aea = $(`<div id="html_04569a4b477aa95c92b03a6cf37e5aea" style="width: 100.0%; height: 100.0%;">#59 WEST 125 STREET | 7 AVENUE<br>110 collisions, 63 piétons, 47 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_e7a4fbab96e2fe763f8f20d508ec8458.setContent(html_04569a4b477aa95c92b03a6cf37e5aea);
+            
+        
+
+        circle_marker_9fa93bffb755f172dca7bf98a1d19cc3.bindPopup(popup_e7a4fbab96e2fe763f8f20d508ec8458)
+        ;
+
+        
+    
+    
+            var circle_marker_95d408ad3e3be5b8ab6eda10cbaeac1a = L.circleMarker(
+                [40.75035858154297, -73.9875717163086],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.480102169636851, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_9933797101ee13d5bf7b8fe812c4f386 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f645129d494fcce0a5c8d6e7bf81c0b = $(`<div id="html_5f645129d494fcce0a5c8d6e7bf81c0b" style="width: 100.0%; height: 100.0%;">#60 WEST 34 STREET | AVENUE OF THE AMERICAS<br>109 collisions, 74 piétons, 35 cyclistes, 0 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_9933797101ee13d5bf7b8fe812c4f386.setContent(html_5f645129d494fcce0a5c8d6e7bf81c0b);
+            
+        
+
+        circle_marker_95d408ad3e3be5b8ab6eda10cbaeac1a.bindPopup(popup_9933797101ee13d5bf7b8fe812c4f386)
+        ;
+
+        
+    
+    
+            var circle_marker_44c92ef834232182645cbe01d7a05832 = L.circleMarker(
+                [40.657012939453125, -73.93087768554688],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.480102169636851, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_904408cd0caa2d15814f2b57908fe3ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e31b726990ce6732533793a80876cf3 = $(`<div id="html_1e31b726990ce6732533793a80876cf3" style="width: 100.0%; height: 100.0%;">#61 UTICA AVENUE | UTICA AVE<br>109 collisions, 75 piétons, 34 cyclistes, 0 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_904408cd0caa2d15814f2b57908fe3ec.setContent(html_1e31b726990ce6732533793a80876cf3);
+            
+        
+
+        circle_marker_44c92ef834232182645cbe01d7a05832.bindPopup(popup_904408cd0caa2d15814f2b57908fe3ec)
+        ;
+
+        
+    
+    
+            var circle_marker_40ee304db351048df056de2b0e6243e2 = L.circleMarker(
+                [40.76274108886719, -73.97417449951172],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.464101615137755, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_99b3f3717c5dcf8a32f239ba87312563 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f377fc88618c226f75207305b1b133ff = $(`<div id="html_f377fc88618c226f75207305b1b133ff" style="width: 100.0%; height: 100.0%;">#62 5 AVENUE | EAST 59 STREET<br>108 collisions, 63 piétons, 45 cyclistes, 0 décès<br>pic: 14 h; cause: Distraction</div>`)[0];
+                popup_99b3f3717c5dcf8a32f239ba87312563.setContent(html_f377fc88618c226f75207305b1b133ff);
+            
+        
+
+        circle_marker_40ee304db351048df056de2b0e6243e2.bindPopup(popup_99b3f3717c5dcf8a32f239ba87312563)
+        ;
+
+        
+    
+    
+            var circle_marker_3d6b4d97cebc5375585e26df71f0eb02 = L.circleMarker(
+                [40.69920349121094, -73.95751190185547],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.415650255319866, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_1c3e428e2abf3a78ed0decd0f1d54e12 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_831afd4dd502963a2537ebdd01fa209b = $(`<div id="html_831afd4dd502963a2537ebdd01fa209b" style="width: 100.0%; height: 100.0%;">#63 FLUSHING AVENUE | BEDFORD AVENUE<br>105 collisions, 58 piétons, 47 cyclistes, 1 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_1c3e428e2abf3a78ed0decd0f1d54e12.setContent(html_831afd4dd502963a2537ebdd01fa209b);
+            
+        
+
+        circle_marker_3d6b4d97cebc5375585e26df71f0eb02.bindPopup(popup_1c3e428e2abf3a78ed0decd0f1d54e12)
+        ;
+
+        
+    
+    
+            var circle_marker_84308336853b60b453d10e12b9d85633 = L.circleMarker(
+                [40.73614501953125, -73.97895812988281],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.415650255319866, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_6b0559bdaa091b10807211aa142fd7ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec302936ba95bb57d64e9f5097e5b06d = $(`<div id="html_ec302936ba95bb57d64e9f5097e5b06d" style="width: 100.0%; height: 100.0%;">#64 1 AVENUE | EAST 23 STREET<br>105 collisions, 62 piétons, 43 cyclistes, 0 décès<br>pic: 8 h; cause: Distraction</div>`)[0];
+                popup_6b0559bdaa091b10807211aa142fd7ba.setContent(html_ec302936ba95bb57d64e9f5097e5b06d);
+            
+        
+
+        circle_marker_84308336853b60b453d10e12b9d85633.bindPopup(popup_6b0559bdaa091b10807211aa142fd7ba)
+        ;
+
+        
+    
+    
+            var circle_marker_028e386472ac38923befa224902cf843 = L.circleMarker(
+                [40.74761962890625, -73.88309478759766],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.399346342395189, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_bccfde3083b30f7f659b73101d2ab101 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a37734b313b8d1a02d13c8d90255f8e3 = $(`<div id="html_a37734b313b8d1a02d13c8d90255f8e3" style="width: 100.0%; height: 100.0%;">#65 ROOSEVELT AVENUE | 82 STREET<br>104 collisions, 67 piétons, 37 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_bccfde3083b30f7f659b73101d2ab101.setContent(html_a37734b313b8d1a02d13c8d90255f8e3);
+            
+        
+
+        circle_marker_028e386472ac38923befa224902cf843.bindPopup(popup_bccfde3083b30f7f659b73101d2ab101)
+        ;
+
+        
+    
+    
+            var circle_marker_3ee144aaf1ed101f4865f2f6b53b539d = L.circleMarker(
+                [40.72479248046875, -73.99701690673828],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.38296385503074, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_249598df5e4a1fd1cc401d61410d1300 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7f61a680e028823bc83ea1bdecab3f0 = $(`<div id="html_b7f61a680e028823bc83ea1bdecab3f0" style="width: 100.0%; height: 100.0%;">#66 BROADWAY | EAST HOUSTON STREET<br>103 collisions, 53 piétons, 51 cyclistes, 0 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_249598df5e4a1fd1cc401d61410d1300.setContent(html_b7f61a680e028823bc83ea1bdecab3f0);
+            
+        
+
+        circle_marker_3ee144aaf1ed101f4865f2f6b53b539d.bindPopup(popup_249598df5e4a1fd1cc401d61410d1300)
+        ;
+
+        
+    
+    
+            var circle_marker_4ee12af27efc3d9fbf3e7e0d6190de65 = L.circleMarker(
+                [40.74468994140625, -73.99520874023438],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.38296385503074, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b5f1a168c01e0a009bf2223609d0ef0b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7fbbabc2beeefe16626d6cbebac5b182 = $(`<div id="html_7fbbabc2beeefe16626d6cbebac5b182" style="width: 100.0%; height: 100.0%;">#67 7 AVENUE | WEST 23 STREET<br>103 collisions, 60 piétons, 43 cyclistes, 2 décès<br>pic: 13 h; cause: Right-of-way</div>`)[0];
+                popup_b5f1a168c01e0a009bf2223609d0ef0b.setContent(html_7fbbabc2beeefe16626d6cbebac5b182);
+            
+        
+
+        circle_marker_4ee12af27efc3d9fbf3e7e0d6190de65.bindPopup(popup_b5f1a168c01e0a009bf2223609d0ef0b)
+        ;
+
+        
+    
+    
+            var circle_marker_98f40def45ce2f56083339aa0b028971 = L.circleMarker(
+                [40.809303283691406, -73.92267608642578],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.349958540373629, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_98299ad591fd480524a39bece040c26d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10ec8c6691c7cb2234c6404128350a8d = $(`<div id="html_10ec8c6691c7cb2234c6404128350a8d" style="width: 100.0%; height: 100.0%;">#68 WILLIS AVENUE | EAST 138 STREET<br>101 collisions, 59 piétons, 42 cyclistes, 3 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_98299ad591fd480524a39bece040c26d.setContent(html_10ec8c6691c7cb2234c6404128350a8d);
+            
+        
+
+        circle_marker_98f40def45ce2f56083339aa0b028971.bindPopup(popup_98299ad591fd480524a39bece040c26d)
+        ;
+
+        
+    
+    
+            var circle_marker_75a3bdde65c5d80584a6f246424ec88c = L.circleMarker(
+                [40.80198669433594, -73.9498291015625],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.333333333333334, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_cc750704bc3b48d3e92be4bc21e06bf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d79ff47d80f3599ab19205253c890d77 = $(`<div id="html_d79ff47d80f3599ab19205253c890d77" style="width: 100.0%; height: 100.0%;">#69 LENOX AVENUE | WEST 116 STREET<br>100 collisions, 55 piétons, 45 cyclistes, 0 décès<br>pic: 12 h; cause: Distraction</div>`)[0];
+                popup_cc750704bc3b48d3e92be4bc21e06bf6.setContent(html_d79ff47d80f3599ab19205253c890d77);
+            
+        
+
+        circle_marker_75a3bdde65c5d80584a6f246424ec88c.bindPopup(popup_cc750704bc3b48d3e92be4bc21e06bf6)
+        ;
+
+        
+    
+    
+            var circle_marker_6e80fa96aa8d4edd81cf8da88e3c1d31 = L.circleMarker(
+                [40.668601989746094, -73.93114471435547],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.333333333333334, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_276b3d2ed977ed990117724d99f53041 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da2d1f1220b5751eb61015f7f6d6fb0e = $(`<div id="html_da2d1f1220b5751eb61015f7f6d6fb0e" style="width: 100.0%; height: 100.0%;">#70 UTICA AVENUE | EASTERN PARKWAY<br>100 collisions, 87 piétons, 13 cyclistes, 2 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_276b3d2ed977ed990117724d99f53041.setContent(html_da2d1f1220b5751eb61015f7f6d6fb0e);
+            
+        
+
+        circle_marker_6e80fa96aa8d4edd81cf8da88e3c1d31.bindPopup(popup_276b3d2ed977ed990117724d99f53041)
+        ;
+
+        
+    
+    
+            var circle_marker_c1975beeac186898f197d8e20dfda202 = L.circleMarker(
+                [40.749820709228516, -73.9952163696289],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.333333333333334, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_982f78b9a06b49cc28a802f1bc92c33b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_811223676973337e94803fd14027da83 = $(`<div id="html_811223676973337e94803fd14027da83" style="width: 100.0%; height: 100.0%;">#71 8 AVENUE | WEST 31 STREET<br>100 collisions, 67 piétons, 33 cyclistes, 0 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_982f78b9a06b49cc28a802f1bc92c33b.setContent(html_811223676973337e94803fd14027da83);
+            
+        
+
+        circle_marker_c1975beeac186898f197d8e20dfda202.bindPopup(popup_982f78b9a06b49cc28a802f1bc92c33b)
+        ;
+
+        
+    
+    
+            var circle_marker_09c4a9ebc3a79557e965eef0e7c65232 = L.circleMarker(
+                [40.66160202026367, -73.91983032226562],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_7becc0dd2dbd2910361b6a5c394b71f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f2fc9538e3c86addb89471e77fb74c6 = $(`<div id="html_1f2fc9538e3c86addb89471e77fb74c6" style="width: 100.0%; height: 100.0%;">#72 KINGS HIGHWAY | EAST 98 STREET<br>99 collisions, 75 piétons, 24 cyclistes, 0 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_7becc0dd2dbd2910361b6a5c394b71f7.setContent(html_1f2fc9538e3c86addb89471e77fb74c6);
+            
+        
+
+        circle_marker_09c4a9ebc3a79557e965eef0e7c65232.bindPopup(popup_7becc0dd2dbd2910361b6a5c394b71f7)
+        ;
+
+        
+    
+    
+            var circle_marker_3102909132128ece5d4f95c899c8d5c6 = L.circleMarker(
+                [40.8427619934082, -73.88578033447266],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.299831645537221, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_0f3a439a961a66513d4938b029fbf9e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2dd4de7f98fed85667f88b5a13c81d5 = $(`<div id="html_f2dd4de7f98fed85667f88b5a13c81d5" style="width: 100.0%; height: 100.0%;">#73 EAST TREMONT AVENUE | SOUTHERN BOULEVARD<br>98 collisions, 58 piétons, 40 cyclistes, 1 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_0f3a439a961a66513d4938b029fbf9e1.setContent(html_f2dd4de7f98fed85667f88b5a13c81d5);
+            
+        
+
+        circle_marker_3102909132128ece5d4f95c899c8d5c6.bindPopup(popup_0f3a439a961a66513d4938b029fbf9e1)
+        ;
+
+        
+    
+    
+            var circle_marker_c203ff36dae84aea169386f68b8b4d8b = L.circleMarker(
+                [40.8044319152832, -73.95536041259766],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.299831645537221, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_1c3362d388029c8203e18dd0a4dd8c4b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c2afd40ac394c07157b02992c3b76b94 = $(`<div id="html_c2afd40ac394c07157b02992c3b76b94" style="width: 100.0%; height: 100.0%;">#74 8 AVENUE | WEST 116 STREET<br>98 collisions, 45 piétons, 53 cyclistes, 1 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_1c3362d388029c8203e18dd0a4dd8c4b.setContent(html_c2afd40ac394c07157b02992c3b76b94);
+            
+        
+
+        circle_marker_c203ff36dae84aea169386f68b8b4d8b.bindPopup(popup_1c3362d388029c8203e18dd0a4dd8c4b)
+        ;
+
+        
+    
+    
+            var circle_marker_20e8bf16e5493758f452f643c11b450f = L.circleMarker(
+                [40.68833923339844, -73.98062896728516],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.282952600598701, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_b27e25155aa5f65d310927bd9a3c8a53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c30ed6edbed203d550ca0cd4a5c3f730 = $(`<div id="html_c30ed6edbed203d550ca0cd4a5c3f730" style="width: 100.0%; height: 100.0%;">#75 FULTON STREET | FLATBUSH AVENUE<br>97 collisions, 60 piétons, 37 cyclistes, 1 décès<br>pic: 13 h; cause: Distraction</div>`)[0];
+                popup_b27e25155aa5f65d310927bd9a3c8a53.setContent(html_c30ed6edbed203d550ca0cd4a5c3f730);
+            
+        
+
+        circle_marker_20e8bf16e5493758f452f643c11b450f.bindPopup(popup_b27e25155aa5f65d310927bd9a3c8a53)
+        ;
+
+        
+    
+    
+            var circle_marker_de6b0cb28de76ac508dd2da1fdd16c80 = L.circleMarker(
+                [40.86492919921875, -73.91946411132812],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.265986323710903, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_2543e05a12920f1923bc797efd07a5f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33fb3267eb3528ce0b0777916695aa8f = $(`<div id="html_33fb3267eb3528ce0b0777916695aa8f" style="width: 100.0%; height: 100.0%;">#76 WEST 207 STREET | SHERMAN AVENUE<br>96 collisions, 77 piétons, 19 cyclistes, 2 décès<br>pic: 18 h; cause: Right-of-way</div>`)[0];
+                popup_2543e05a12920f1923bc797efd07a5f5.setContent(html_33fb3267eb3528ce0b0777916695aa8f);
+            
+        
+
+        circle_marker_de6b0cb28de76ac508dd2da1fdd16c80.bindPopup(popup_2543e05a12920f1923bc797efd07a5f5)
+        ;
+
+        
+    
+    
+            var circle_marker_eeba333ab8fc12017806d0a370fe7987 = L.circleMarker(
+                [40.73318099975586, -73.98705291748047],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.265986323710903, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_591311056dfb2f9072f11b44b87c626a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b42a0f103d6baff64ab69896d64503f = $(`<div id="html_4b42a0f103d6baff64ab69896d64503f" style="width: 100.0%; height: 100.0%;">#77 EAST 14 STREET | 3 AVENUE<br>96 collisions, 44 piétons, 52 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_591311056dfb2f9072f11b44b87c626a.setContent(html_4b42a0f103d6baff64ab69896d64503f);
+            
+        
+
+        circle_marker_eeba333ab8fc12017806d0a370fe7987.bindPopup(popup_591311056dfb2f9072f11b44b87c626a)
+        ;
+
+        
+    
+    
+            var circle_marker_b23a5a1281a02ae1f77e5dd98c91f45a = L.circleMarker(
+                [40.684444427490234, -73.97798919677734],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.265986323710903, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_cdccf9c11dab4c8c370767b35acdf535 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4915bc092b9b57a9e0402e85b75cd7de = $(`<div id="html_4915bc092b9b57a9e0402e85b75cd7de" style="width: 100.0%; height: 100.0%;">#78 ATLANTIC AVENUE | FLATBUSH AVENUE<br>96 collisions, 58 piétons, 38 cyclistes, 0 décès<br>pic: 13 h; cause: Distraction</div>`)[0];
+                popup_cdccf9c11dab4c8c370767b35acdf535.setContent(html_4915bc092b9b57a9e0402e85b75cd7de);
+            
+        
+
+        circle_marker_b23a5a1281a02ae1f77e5dd98c91f45a.bindPopup(popup_cdccf9c11dab4c8c370767b35acdf535)
+        ;
+
+        
+    
+    
+            var circle_marker_8e3c63a107276abc60835d9347a03cd8 = L.circleMarker(
+                [40.7646369934082, -73.97712707519531],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.248931448269655, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_14564b3fe2741988f7691cfbbbc027fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9f14fb441f456a3c60858308b6dd4e5 = $(`<div id="html_d9f14fb441f456a3c60858308b6dd4e5" style="width: 100.0%; height: 100.0%;">#79 AVENUE OF THE AMERICAS | CENTRAL PARK SOUTH<br>95 collisions, 50 piétons, 46 cyclistes, 2 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_14564b3fe2741988f7691cfbbbc027fe.setContent(html_d9f14fb441f456a3c60858308b6dd4e5);
+            
+        
+
+        circle_marker_8e3c63a107276abc60835d9347a03cd8.bindPopup(popup_14564b3fe2741988f7691cfbbbc027fe)
+        ;
+
+        
+    
+    
+            var circle_marker_d082de82338d67c0a63be1cea83017f3 = L.circleMarker(
+                [40.732032775878906, -73.98504638671875],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.248931448269655, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_693c2d4d7f66685793efaf3b750bfc01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1181937e16968da078ae7d6085f3c9a5 = $(`<div id="html_1181937e16968da078ae7d6085f3c9a5" style="width: 100.0%; height: 100.0%;">#80 2 AVENUE | EAST 14 STREET<br>95 collisions, 47 piétons, 48 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_693c2d4d7f66685793efaf3b750bfc01.setContent(html_1181937e16968da078ae7d6085f3c9a5);
+            
+        
+
+        circle_marker_d082de82338d67c0a63be1cea83017f3.bindPopup(popup_693c2d4d7f66685793efaf3b750bfc01)
+        ;
+
+        
+    
+    
+            var circle_marker_e481bb1509f315aaf563989bb42094b8 = L.circleMarker(
+                [40.796173095703125, -73.93526458740234],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.231786571610886, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_755437be23a64eac1ccfb816fa075427 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4082a3ca78c6ad46f840ae3445ceb9ea = $(`<div id="html_4082a3ca78c6ad46f840ae3445ceb9ea" style="width: 100.0%; height: 100.0%;">#81 1 AVENUE | EAST 116 STREET<br>94 collisions, 54 piétons, 41 cyclistes, 3 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_755437be23a64eac1ccfb816fa075427.setContent(html_4082a3ca78c6ad46f840ae3445ceb9ea);
+            
+        
+
+        circle_marker_e481bb1509f315aaf563989bb42094b8.bindPopup(popup_755437be23a64eac1ccfb816fa075427)
+        ;
+
+        
+    
+    
+            var circle_marker_0e1e28affbcb0940cd35826855c9fffd = L.circleMarker(
+                [40.80768585205078, -73.95293426513672],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.231786571610886, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_424ba5c8f37321e5a8b53e55f0ddefcf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_846f0d400578fae81823fcc6537a14db = $(`<div id="html_846f0d400578fae81823fcc6537a14db" style="width: 100.0%; height: 100.0%;">#82 8 AVENUE | WEST 122 STREET<br>94 collisions, 27 piétons, 68 cyclistes, 0 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_424ba5c8f37321e5a8b53e55f0ddefcf.setContent(html_846f0d400578fae81823fcc6537a14db);
+            
+        
+
+        circle_marker_0e1e28affbcb0940cd35826855c9fffd.bindPopup(popup_424ba5c8f37321e5a8b53e55f0ddefcf)
+        ;
+
+        
+    
+    
+            var circle_marker_5bf973eefd1bf7d4444b1d380a7f2c72 = L.circleMarker(
+                [40.8536262512207, -73.9068374633789],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.197221015541812, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_556bb74310ac911490b1bcaeee4423db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c12072b3417fd1b7a185e851c55a4973 = $(`<div id="html_c12072b3417fd1b7a185e851c55a4973" style="width: 100.0%; height: 100.0%;">#83 EAST BURNSIDE AVENUE | JEROME AVENUE<br>92 collisions, 77 piétons, 15 cyclistes, 0 décès<br>pic: 20 h; cause: Distraction</div>`)[0];
+                popup_556bb74310ac911490b1bcaeee4423db.setContent(html_c12072b3417fd1b7a185e851c55a4973);
+            
+        
+
+        circle_marker_5bf973eefd1bf7d4444b1d380a7f2c72.bindPopup(popup_556bb74310ac911490b1bcaeee4423db)
+        ;
+
+        
+    
+    
+            var circle_marker_f60baa9264173b426f1a517f0c713cd3 = L.circleMarker(
+                [40.71821594238281, -73.98564147949219],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.197221015541812, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_ccd50c4892d98a714268efc2758f06c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4b128e42540bd1d49769d8b43f35f26 = $(`<div id="html_a4b128e42540bd1d49769d8b43f35f26" style="width: 100.0%; height: 100.0%;">#84 DELANCEY STREET | CLINTON STREET<br>92 collisions, 44 piétons, 49 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_ccd50c4892d98a714268efc2758f06c1.setContent(html_a4b128e42540bd1d49769d8b43f35f26);
+            
+        
+
+        circle_marker_f60baa9264173b426f1a517f0c713cd3.bindPopup(popup_ccd50c4892d98a714268efc2758f06c1)
+        ;
+
+        
+    
+    
+            var circle_marker_797450c542f6176319be8014511a6f97 = L.circleMarker(
+                [40.82160949707031, -73.93910217285156],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.179797338056485, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_a6ec1320acf2b0ce0027b51cdaf6a130 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e202e72ec06b3c9090045ddf46dc25c1 = $(`<div id="html_e202e72ec06b3c9090045ddf46dc25c1" style="width: 100.0%; height: 100.0%;">#85 WEST 145 STREET | 7 AVENUE<br>91 collisions, 53 piétons, 39 cyclistes, 0 décès<br>pic: 16 h; cause: Distraction</div>`)[0];
+                popup_a6ec1320acf2b0ce0027b51cdaf6a130.setContent(html_e202e72ec06b3c9090045ddf46dc25c1);
+            
+        
+
+        circle_marker_797450c542f6176319be8014511a6f97.bindPopup(popup_a6ec1320acf2b0ce0027b51cdaf6a130)
+        ;
+
+        
+    
+    
+            var circle_marker_71d33760b64c9c76bb3286d94bee78d2 = L.circleMarker(
+                [40.82466506958008, -73.89186096191406],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_aa9258940198722be9358c919974efd9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2acac07afecf59ebc024cb78f0fe8943 = $(`<div id="html_2acac07afecf59ebc024cb78f0fe8943" style="width: 100.0%; height: 100.0%;">#86 WESTCHESTER AVENUE | SOUTHERN BOULEVARD<br>90 collisions, 73 piétons, 17 cyclistes, 2 décès<br>pic: 18 h; cause: Right-of-way</div>`)[0];
+                popup_aa9258940198722be9358c919974efd9.setContent(html_2acac07afecf59ebc024cb78f0fe8943);
+            
+        
+
+        circle_marker_71d33760b64c9c76bb3286d94bee78d2.bindPopup(popup_aa9258940198722be9358c919974efd9)
+        ;
+
+        
+    
+    
+            var circle_marker_641d9698d95b216d94f91f4b446fbb35 = L.circleMarker(
+                [40.71455383300781, -73.95191192626953],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_e961d3b80f28354a2b7c600907a1933f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_971be2ae9b8c09a6f54c06f74724babb = $(`<div id="html_971be2ae9b8c09a6f54c06f74724babb" style="width: 100.0%; height: 100.0%;">#87 UNION AVENUE | MEEKER AVENUE<br>90 collisions, 50 piétons, 40 cyclistes, 0 décès<br>pic: 0 h; cause: Right-of-way</div>`)[0];
+                popup_e961d3b80f28354a2b7c600907a1933f.setContent(html_971be2ae9b8c09a6f54c06f74724babb);
+            
+        
+
+        circle_marker_641d9698d95b216d94f91f4b446fbb35.bindPopup(popup_e961d3b80f28354a2b7c600907a1933f)
+        ;
+
+        
+    
+    
+            var circle_marker_f32f41c57ea6e64427e9ffc57e5cd124 = L.circleMarker(
+                [40.741573333740234, -73.88066101074219],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_091303be5f262bca3bfed6f4c42e8345 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec2ff5ff6b6a05291d9471aa5e829c81 = $(`<div id="html_ec2ff5ff6b6a05291d9471aa5e829c81" style="width: 100.0%; height: 100.0%;">#88 BROADWAY | WHITNEY AVENUE<br>90 collisions, 58 piétons, 32 cyclistes, 1 décès<br>pic: 11 h; cause: Distraction</div>`)[0];
+                popup_091303be5f262bca3bfed6f4c42e8345.setContent(html_ec2ff5ff6b6a05291d9471aa5e829c81);
+            
+        
+
+        circle_marker_f32f41c57ea6e64427e9ffc57e5cd124.bindPopup(popup_091303be5f262bca3bfed6f4c42e8345)
+        ;
+
+        
+    
+    
+            var circle_marker_aa04a81960a5c03125ae86a4cd7ecc65 = L.circleMarker(
+                [40.74838638305664, -73.97604370117188],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.144660377352201, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_e941c7c25026b0c31c537bbe998db6eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f99ae45ff8bf14dd284a1e4eeddbdec3 = $(`<div id="html_f99ae45ff8bf14dd284a1e4eeddbdec3" style="width: 100.0%; height: 100.0%;">#89 3 AVENUE | EAST 38 STREET<br>89 collisions, 41 piétons, 48 cyclistes, 1 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_e941c7c25026b0c31c537bbe998db6eb.setContent(html_f99ae45ff8bf14dd284a1e4eeddbdec3);
+            
+        
+
+        circle_marker_aa04a81960a5c03125ae86a4cd7ecc65.bindPopup(popup_e941c7c25026b0c31c537bbe998db6eb)
+        ;
+
+        
+    
+    
+            var circle_marker_c25aa0ef678e5b1bcddf25217b6abc56 = L.circleMarker(
+                [40.695892333984375, -73.98712921142578],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.126943839882287, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_0fd4529901f068ccf58027492c9a9ebf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7281ce8d3c674b29686b9a7d122810b1 = $(`<div id="html_7281ce8d3c674b29686b9a7d122810b1" style="width: 100.0%; height: 100.0%;">#90 JAY STREET | TILLARY STREET<br>88 collisions, 32 piétons, 56 cyclistes, 0 décès<br>pic: 19 h; cause: Right-of-way</div>`)[0];
+                popup_0fd4529901f068ccf58027492c9a9ebf.setContent(html_7281ce8d3c674b29686b9a7d122810b1);
+            
+        
+
+        circle_marker_c25aa0ef678e5b1bcddf25217b6abc56.bindPopup(popup_0fd4529901f068ccf58027492c9a9ebf)
+        ;
+
+        
+    
+    
+            var circle_marker_9369e341261e59e667b18457abfe957a = L.circleMarker(
+                [40.82057189941406, -73.89108276367188],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.126943839882287, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_81fb279fcda7d57b3c06cb3e8ec096cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_219c2bfeda13928bb760164aa10b1859 = $(`<div id="html_219c2bfeda13928bb760164aa10b1859" style="width: 100.0%; height: 100.0%;">#91 BRUCKNER BOULEVARD | HUNTS POINT AVENUE<br>88 collisions, 72 piétons, 16 cyclistes, 1 décès<br>pic: 17 h; cause: Distraction</div>`)[0];
+                popup_81fb279fcda7d57b3c06cb3e8ec096cc.setContent(html_219c2bfeda13928bb760164aa10b1859);
+            
+        
+
+        circle_marker_9369e341261e59e667b18457abfe957a.bindPopup(popup_81fb279fcda7d57b3c06cb3e8ec096cc)
+        ;
+
+        
+    
+    
+            var circle_marker_a1fdbc9fe3dbba88f7a2ff7507f98c7d = L.circleMarker(
+                [40.738792419433594, -73.98323059082031],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.126943839882287, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_8c9c8354b44cfa8446ad2d01fb1672fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7c0fad264f2c28423a101b0fad46838 = $(`<div id="html_d7c0fad264f2c28423a101b0fad46838" style="width: 100.0%; height: 100.0%;">#92 EAST 23 STREET | 3 AVENUE<br>88 collisions, 42 piétons, 46 cyclistes, 0 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_8c9c8354b44cfa8446ad2d01fb1672fe.setContent(html_d7c0fad264f2c28423a101b0fad46838);
+            
+        
+
+        circle_marker_a1fdbc9fe3dbba88f7a2ff7507f98c7d.bindPopup(popup_8c9c8354b44cfa8446ad2d01fb1672fe)
+        ;
+
+        
+    
+    
+            var circle_marker_876fb3b0810482f2a81197d9444c157b = L.circleMarker(
+                [40.72303771972656, -73.98855590820312],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.126943839882287, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_1ba247f70b48621fef12c162f8b330a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_546571fecd9d785b1b1a55f38d5d69b2 = $(`<div id="html_546571fecd9d785b1b1a55f38d5d69b2" style="width: 100.0%; height: 100.0%;">#93 EAST HOUSTON STREET | 1 AVENUE<br>88 collisions, 54 piétons, 34 cyclistes, 1 décès<br>pic: 19 h; cause: Distraction</div>`)[0];
+                popup_1ba247f70b48621fef12c162f8b330a0.setContent(html_546571fecd9d785b1b1a55f38d5d69b2);
+            
+        
+
+        circle_marker_876fb3b0810482f2a81197d9444c157b.bindPopup(popup_1ba247f70b48621fef12c162f8b330a0)
+        ;
+
+        
+    
+    
+            var circle_marker_7d3f4360b11386d2cfb3694bb7836421 = L.circleMarker(
+                [40.66462326049805, -73.92324829101562],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.091206165165234, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_930bb0ca746464f8eee8288cdb4a0d1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8404e3014407974a42c7abfec539eea9 = $(`<div id="html_8404e3014407974a42c7abfec539eea9" style="width: 100.0%; height: 100.0%;">#94 ROCKAWAY PARKWAY | RUTLAND ROAD<br>86 collisions, 71 piétons, 15 cyclistes, 0 décès<br>pic: 19 h; cause: Right-of-way</div>`)[0];
+                popup_930bb0ca746464f8eee8288cdb4a0d1e.setContent(html_8404e3014407974a42c7abfec539eea9);
+            
+        
+
+        circle_marker_7d3f4360b11386d2cfb3694bb7836421.bindPopup(popup_930bb0ca746464f8eee8288cdb4a0d1e)
+        ;
+
+        
+    
+    
+            var circle_marker_2f6a959869743b01cbb682bb979998f8 = L.circleMarker(
+                [40.753562927246094, -73.96637725830078],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.073181485764296, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_aebfb788ebb7bd086fbf998dedd2c3ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c843fd387d0ac5e7f8a27c437917fa16 = $(`<div id="html_c843fd387d0ac5e7f8a27c437917fa16" style="width: 100.0%; height: 100.0%;">#95 1 AVENUE | EAST 49 STREET<br>85 collisions, 33 piétons, 53 cyclistes, 0 décès<br>pic: 0 h; cause: Distraction</div>`)[0];
+                popup_aebfb788ebb7bd086fbf998dedd2c3ff.setContent(html_c843fd387d0ac5e7f8a27c437917fa16);
+            
+        
+
+        circle_marker_2f6a959869743b01cbb682bb979998f8.bindPopup(popup_aebfb788ebb7bd086fbf998dedd2c3ff)
+        ;
+
+        
+    
+    
+            var circle_marker_53c5cd1a4f572d38d80f5609b65210d9 = L.circleMarker(
+                [40.75899124145508, -73.96248626708984],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.073181485764296, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_863af45108ac8351e436d98f021879cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11a320068447fe88b0fcf9e6c72a67bd = $(`<div id="html_11a320068447fe88b0fcf9e6c72a67bd" style="width: 100.0%; height: 100.0%;">#96 1 AVENUE | EAST 59 STREET<br>85 collisions, 40 piétons, 45 cyclistes, 1 décès<br>pic: 18 h; cause: Distraction</div>`)[0];
+                popup_863af45108ac8351e436d98f021879cf.setContent(html_11a320068447fe88b0fcf9e6c72a67bd);
+            
+        
+
+        circle_marker_53c5cd1a4f572d38d80f5609b65210d9.bindPopup(popup_863af45108ac8351e436d98f021879cf)
+        ;
+
+        
+    
+    
+            var circle_marker_6c9aaf66958a4ef84951b3aeb6c785a8 = L.circleMarker(
+                [40.739784240722656, -73.97651672363281],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.073181485764296, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_690097be8964497375c008d06667b443 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9bdd8c208334ee3b30a3c47c6ecf4f0d = $(`<div id="html_9bdd8c208334ee3b30a3c47c6ecf4f0d" style="width: 100.0%; height: 100.0%;">#97 1 AVENUE | EAST 28 STREET<br>85 collisions, 39 piétons, 46 cyclistes, 0 décès<br>pic: 13 h; cause: Distraction</div>`)[0];
+                popup_690097be8964497375c008d06667b443.setContent(html_9bdd8c208334ee3b30a3c47c6ecf4f0d);
+            
+        
+
+        circle_marker_6c9aaf66958a4ef84951b3aeb6c785a8.bindPopup(popup_690097be8964497375c008d06667b443)
+        ;
+
+        
+    
+    
+            var circle_marker_10617cf5ac8be4f708bfc1c10e5ca44c = L.circleMarker(
+                [40.65177536010742, -73.93038940429688],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.055050463303893, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_9b8140a4617b9875f9dbe647ef464170 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d02729e2379d193880239ac064f33455 = $(`<div id="html_d02729e2379d193880239ac064f33455" style="width: 100.0%; height: 100.0%;">#98 CHURCH AVENUE | UTICA AVENUE<br>84 collisions, 62 piétons, 22 cyclistes, 0 décès<br>pic: 13 h; cause: Distraction</div>`)[0];
+                popup_9b8140a4617b9875f9dbe647ef464170.setContent(html_d02729e2379d193880239ac064f33455);
+            
+        
+
+        circle_marker_10617cf5ac8be4f708bfc1c10e5ca44c.bindPopup(popup_9b8140a4617b9875f9dbe647ef464170)
+        ;
+
+        
+    
+    
+            var circle_marker_b76ac936aa8404e16b182d038966bddd = L.circleMarker(
+                [40.8404655456543, -73.91749572753906],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.055050463303893, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_9643baea61a16f13cd966434c9ae0c57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_477f1fa6a1e564bc408ae24fcebc7de8 = $(`<div id="html_477f1fa6a1e564bc408ae24fcebc7de8" style="width: 100.0%; height: 100.0%;">#99 JEROME AVENUE | EAST 170 STREET<br>84 collisions, 65 piétons, 19 cyclistes, 2 décès<br>pic: 14 h; cause: Distraction</div>`)[0];
+                popup_9643baea61a16f13cd966434c9ae0c57.setContent(html_477f1fa6a1e564bc408ae24fcebc7de8);
+            
+        
+
+        circle_marker_b76ac936aa8404e16b182d038966bddd.bindPopup(popup_9643baea61a16f13cd966434c9ae0c57)
+        ;
+
+        
+    
+    
+            var circle_marker_faab1c6cfc6bf6936b3f372af550a1a4 = L.circleMarker(
+                [40.64017868041992, -73.99452209472656],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f77b4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.055050463303893, "stroke": true, "weight": 3}
+            ).addTo(map_0906c35f4d948a61573477eae11eb769);
+        
+    
+        var popup_268717e0d02e844e9dc16f41534eb297 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1bdc418580029805f78da85bd6a05de = $(`<div id="html_f1bdc418580029805f78da85bd6a05de" style="width: 100.0%; height: 100.0%;">#100 NEW UTRECHT AVENUE | FORT HAMILTON PARKWAY<br>84 collisions, 49 piétons, 35 cyclistes, 0 décès<br>pic: 15 h; cause: Distraction</div>`)[0];
+                popup_268717e0d02e844e9dc16f41534eb297.setContent(html_f1bdc418580029805f78da85bd6a05de);
+            
+        
+
+        circle_marker_faab1c6cfc6bf6936b3f372af550a1a4.bindPopup(popup_268717e0d02e844e9dc16f41534eb297)
+        ;
+
+        
+    
+</script>
+</html>

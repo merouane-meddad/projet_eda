@@ -1,0 +1,4 @@
+- Positive rate train/val/test: 0.237 / 0.419 / 0.441
+- Random stratified split (HGB): {'roc_auc': 0.7768361529912079, 'pr_auc': 0.6063658686839946}
+- HGB hyper-params: lr=0.05, leaves=63, iters=400; DT depth=12
+- Secondary target vulnerable_victim (HGB, test 2024): {'base_rate': np.float64(0.15728725209982808), 'roc_auc': 0.9417273512818716, 'pr_auc': 0.763507340653448}

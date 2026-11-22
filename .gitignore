@@ -1,1 +1,10 @@
-export.csv
+data/
+*.csv
+__pycache__/
+.ipynb_checkpoints/
+
+# AI / agent working files
+PLAN.md
+tasks/
+.claude/
+CLAUDE.md

@@ -1,0 +1,16 @@
+pandas
+pyarrow
+numpy
+scipy
+matplotlib
+seaborn
+scikit-learn
+mlxtend
+folium
+pyproj
+shapely
+holidays
+requests
+jupyter
+nbformat
+nbconvert

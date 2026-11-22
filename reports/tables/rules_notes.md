@@ -1,0 +1,2 @@
+- Apriori 485 itemsets en 0.3s vs FP-Growth 485 itemsets en 1.2s (100k transactions, support 2%)
+- Base rates (500k sample): injury 0.280, ped 0.063, cyc 0.0341; fatal among injury 0.0061

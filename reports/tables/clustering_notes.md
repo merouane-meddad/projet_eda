@@ -1,0 +1,3 @@
+- Points: 143,476; eps=75 m, min_samples=30; clusters=768; noise=69.6%; silhouette DBSCAN=0.602 vs k-means=0.364
+- Top-15 hotspots hold 12.3% of clustered points
+- Stability: 73% of the 2016-19 top-15 hotspots still have a hotspot within 150 m in 2022+ (46 vs 64 clusters)
