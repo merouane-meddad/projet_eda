@@ -75,7 +75,7 @@ say(f"Cause n°1 : « {K['top_factor']} ». La cause la plus blessante du top 15
 # %%
 share = df[df.year.between(2016, 2025)].groupby(["year", "veh1_class"]).size().unstack(fill_value=0)
 share = share.div(share.sum(1), axis=0)[["E-Bike", "E-Scooter", "Motorcycle/Moped", "Bicycle", "Truck", "Bus"]] * 100
-fig, axs = plt.subplots(1, 2, figsize=(16, 5.5)); share.plot(ax=axs[0], marker="o"); axs[0].set_title("Part du véhicule 1 par année (%)"); axs[0].set_ylabel("%")
+fig, axs = plt.subplots(1, 2, figsize=(16, 5.5)); share.plot(ax=axs[0], marker="o"); axs[0].set_title("Part du véhicule 1 par année (%)"); axs[0].set_ylabel("%"); axs[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, frameon=False, fontsize=12, title=None); axs[0].set_xlabel("")
 vr = d[d.veh1_class != "Unknown"].groupby("veh1_class").injury.mean().sort_values() * 100; vr.plot.barh(ax=axs[1], color="#d62728"); axs[1].set_title("% avec blessé(s) (véhicule 1)"); axs[1].set_ylabel("")
 save("vehicles")
 K["moto_rate"] = vr["Motorcycle/Moped"]; K["car_rate"] = vr["Car"]; K["bike_rate"] = vr["Bicycle"]
